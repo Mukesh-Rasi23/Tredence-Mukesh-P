@@ -1,16 +1,25 @@
 # HR Workflow Designer
 
-A production-ready React application for designing, configuring, and testing HR workflows visually. Built with React Flow, Next.js, and TypeScript, featuring a modular architecture designed for enterprise scalability.
+> A modern, production-ready visual workflow designer for HR processes. Build, configure, and test complex HR workflows with an intuitive drag-and-drop interface.
 
-## Features
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-blue)](https://www.typescriptlang.org/)
+[![React](https://img.shields.io/badge/React-19-61dafb)](https://react.dev/)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06b6d4)](https://tailwindcss.com/)
 
-- **Visual Workflow Canvas**: Drag-and-drop interface for building workflows
-- **5 Node Types**: Start, Task, Approval, Automated Step, and End nodes
-- **Dynamic Node Forms**: Context-aware configuration panels for each node type
-- **Mock API Integration**: Simulate workflow execution with validation
-- **Workflow Testing**: Sandbox panel with step-by-step execution logs
-- **Type-Safe**: Full TypeScript support with comprehensive type definitions
-- **Enterprise UI**: Dark-themed, modern interface with professional styling
+## Overview
+
+An enterprise-grade HR workflow designer built with modern web technologies. Allows teams to visually design, configure, and test HR workflows with 5 different node types, dynamic form generation, and real-time workflow simulation.
+
+### Key Features
+
+- 🎨 **Visual Canvas**: Intuitive drag-and-drop workflow builder with SVG-based edge rendering
+- 🔧 **5 Node Types**: Start, Task, Approval, Automated Step, and End nodes
+- 📋 **Dynamic Forms**: Context-aware configuration panels for each node type
+- ⚡ **Mock API**: Built-in API layer for workflow simulation and validation
+- 🧪 **Testing Sandbox**: Step-by-step execution logs and workflow validation
+- 🛡️ **Type-Safe**: Full TypeScript support with comprehensive type definitions
+- 🎭 **Enterprise UI**: Dark-themed, professional interface with responsive design
 
 ## Architecture
 
@@ -57,35 +66,52 @@ A production-ready React application for designing, configuring, and testing HR 
 
 ## Node Types
 
-### Start Node
+### 1. Start Node
 - **Purpose**: Workflow entry point
-- **Fields**: Title, Optional metadata (key-value pairs)
-- **Constraints**: Must be first node
+- **Fields**: 
+  - Title (required)
+  - Metadata (optional key-value pairs)
+- **Constraints**: Must be the first node in any workflow
+- **Configuration**: None required beyond title
 
-### Task Node
+### 2. Task Node
 - **Purpose**: Human task assignment
-- **Fields**: Title, Description, Assignee, Due Date, Custom Fields
-- **Use Cases**: Document collection, approvals, manual verification
+- **Fields**: 
+  - Title (required)
+  - Description (required)
+  - Assignee (required email)
+  - Due Date (optional)
+  - Custom Fields (dynamic key-value pairs)
+- **Use Cases**: Document collection, approvals, manual verification, information gathering
 
-### Approval Node
+### 3. Approval Node
 - **Purpose**: Manager or HR approval step
-- **Fields**: Title, Approver Role (Manager/HRBP/Director/CEO/Finance), Auto-Approve Threshold
-- **Use Cases**: Leave approvals, policy exceptions, budget approvals
+- **Fields**: 
+  - Title (required)
+  - Approver Role (Manager, HRBP, Director, CEO, Finance)
+  - Auto-Approve Threshold (percentage)
+- **Use Cases**: Leave approvals, policy exceptions, budget approvals, compliance reviews
 
-### Automated Step Node
+### 4. Automated Step Node
 - **Purpose**: System-triggered actions
-- **Fields**: Title, Action Type (from mock API), Dynamic Parameters
-- **Available Actions**:
-  - Send Email (to, subject, template)
-  - Generate Document (template, recipient, format)
-  - Create User Account (email, department, role)
-  - Schedule Meeting (attendees, date, duration)
-  - Sync to External System (system, data_mapping)
+- **Fields**: 
+  - Title (required)
+  - Action Type (from available automations)
+  - Dynamic Parameters (based on selected action)
+- **Available Automation Actions**:
+  - **Send Email**: Send notifications to recipients
+  - **Generate Document**: Create PDFs or documents from templates
+  - **Create User Account**: Provision new user accounts
+  - **Schedule Meeting**: Automatically schedule meetings
+  - **Sync to External System**: Integrate with third-party systems
 
-### End Node
-- **Purpose**: Workflow completion
-- **Fields**: Title, End Message, Include Summary (boolean)
-- **Output**: Completion message and optional workflow summary
+### 5. End Node
+- **Purpose**: Workflow completion and summary
+- **Fields**: 
+  - Title (required)
+  - End Message (required)
+  - Include Summary (boolean toggle)
+- **Output**: Completion message and optional workflow execution summary
 
 ## Mock API
 
