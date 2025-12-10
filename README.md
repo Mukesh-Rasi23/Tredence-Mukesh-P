@@ -143,7 +143,35 @@ Accepts a workflow and returns step-by-step execution:
 - Validates start node has no incoming edges
 - Validates node connections
 
-## How to Use
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18+ and pnpm
+- Basic knowledge of React and TypeScript
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd hr-workflow-designer
+   ```
+
+2. **Install dependencies**
+   ```bash
+   pnpm install
+   ```
+
+3. **Run the development server**
+   ```bash
+   pnpm dev
+   ```
+
+4. **Open in browser**
+   Navigate to `http://localhost:3000`
+
+### Quick Start
 
 1. **Drag nodes** from the left sidebar onto the canvas
 2. **Configure nodes** by clicking them to open the edit panel
@@ -151,49 +179,86 @@ Accepts a workflow and returns step-by-step execution:
 4. **Test workflow** by clicking "Test Workflow" and running the simulation
 5. **Export/Import** workflows as JSON (UI prepared, integration ready)
 
-## Completed Requirements
+## Available Scripts
 
-✅ React Flow canvas with 5 custom node types
-✅ Node drag-and-drop from palette
-✅ Node connection with edge visualization
-✅ Node editing forms with validation
-✅ Delete nodes/edges functionality
-✅ Mock API for automation actions
-✅ Workflow simulation with validation
-✅ Step-by-step execution logs
-✅ Clean folder structure
-✅ Type-safe architecture
-✅ Reusable hooks (useWorkflow)
-✅ Modular form components
+```bash
+# Development server with hot reload
+pnpm dev
 
-## Optional/Future Enhancements
+# Build for production
+pnpm build
 
-- Export/Import workflow as JSON (scaffolding ready)
-- Node templates for common workflows
-- Undo/Redo functionality
-- Mini-map and zoom controls
-- Workflow validation errors shown on nodes
-- Auto-layout algorithm
-- Node version history
-- Drag-and-drop reordering
-- Workflow versioning and drafts
+# Start production server
+pnpm start
 
-## Development
+# Run TypeScript type checking
+pnpm type-check
 
-The project uses:
-- **React 19** with hooks
-- **TypeScript** for type safety
-- **Tailwind CSS** v4 for styling
-- **Next.js 16** with App Router
-- **shadcn/ui** components
+# Lint code
+pnpm lint
+```
+
+## Tech Stack
+
+| Technology | Version | Purpose |
+|-----------|---------|---------|
+| React | 19 | UI framework with hooks |
+| Next.js | 16 | Server framework with App Router |
+| TypeScript | 5.0+ | Type safety and developer experience |
+| Tailwind CSS | 4 | Utility-first styling |
+| shadcn/ui | Latest | Pre-built accessible components |
+
+## Project Structure
+
+```
+src/
+├── app/                          # Next.js App Router
+│   ├── layout.tsx               # Root layout wrapper
+│   ├── page.tsx                 # Main page component
+│   └── globals.css              # Global styles and theme
+├── components/                   # React components
+│   ├── workflow-designer.tsx    # Main wrapper component
+│   ├── workflow-canvas.tsx      # SVG-based canvas with nodes
+│   ├── workflow-node.tsx        # Individual node component
+│   ├── node-palette.tsx         # Draggable node types sidebar
+│   ├── node-edit-panel.tsx      # Node configuration dispatcher
+│   ├── canvas-header.tsx        # Canvas controls and actions
+│   ├── test-sandbox.tsx         # Workflow testing panel
+│   ├── theme-provider.tsx       # Theme context setup
+│   ├── forms/                   # Node-specific forms
+│   │   ├── start-node-form.tsx
+│   │   ├── task-node-form.tsx
+│   │   ├── approval-node-form.tsx
+│   │   ├── automated-node-form.tsx
+│   │   └── end-node-form.tsx
+│   └── ui/                      # shadcn/ui components
+├── lib/                          # Utilities and context
+│   ├── types.ts                 # TypeScript definitions
+│   ├── api-mock.ts              # Mock API and validation
+│   ├── workflow-context.tsx     # React Context for state
+│   └── utils.ts                 # Helper functions
+└── hooks/                        # Custom React hooks
+    ├── use-toast.ts
+    └── use-mobile.ts
+```
+
+## Development Guide
 
 ### Adding New Node Types
 
-1. Add type to `NodeType` in `lib/types.ts`
-2. Create interface extending `BaseNodeData`
-3. Add form component in `components/forms/`
-4. Add case to `NodeEditPanel` dispatch
-5. Add styling to `NODE_COLORS` in `workflow-node.tsx`
+1. **Define the type** in `lib/types.ts`:
+   ```typescript
+   interface CustomNodeData extends BaseNodeData {
+     customField: string;
+     // ...
+   }
+   ```
+
+2. **Create the form** in `components/forms/custom-node-form.tsx`
+
+3. **Add dispatch case** in `node-edit-panel.tsx`
+
+4. **Add styling** to `NODE_COLORS` in `workflow-node.tsx`
 
 ### Adding New Automation Actions
 
@@ -201,20 +266,125 @@ The project uses:
 2. Define parameters array
 3. Forms automatically generate parameter inputs
 
-## Performance Considerations
+### Code Style Guidelines
 
-- React Context batches updates efficiently for typical workflow sizes
-- SVG edges render only when canvas changes
-- Node components memoize using React's optimization
-- Mock API has artificial delays for realistic UX
+- Use TypeScript strict mode
+- Create functional components with hooks
+- Memoize components with `React.memo` where appropriate
+- Keep components under 300 lines
+- Extract complex logic to custom hooks
+- Use Tailwind CSS utility classes for styling
 
-## Security Notes
+## Performance Optimizations
 
-- No sensitive data stored client-side
-- Mock API validation prevents cycles and invalid structures
-- Form inputs sanitized through React
-- Production implementation should validate on server
+- **React Context**: Batches updates efficiently for typical workflow sizes
+- **SVG Rendering**: Edges render only when canvas changes
+- **Component Memoization**: React's optimization prevents unnecessary re-renders
+- **Mock API**: Artificial delays simulate realistic network behavior
+- **Lazy Loading**: Components load on demand
+
+## Security Considerations
+
+- **No Client-Side Secrets**: No sensitive data stored locally
+- **Validation**: Mock API prevents cycles and invalid structures
+- **Input Sanitization**: React automatically escapes user inputs
+- **CORS Ready**: Structure supports secure server-side validation
 
 ## Deployment
 
-Ready to deploy to Vercel with `npm run deploy` or using the Vercel dashboard.
+### Deploy to Vercel (Recommended)
+
+```bash
+# Connect your repository to Vercel dashboard
+# or use the CLI:
+pnpm install -g vercel
+vercel
+```
+
+### Deploy to Other Platforms
+
+The project is configured for any Node.js 18+ hosting:
+
+```bash
+pnpm build
+pnpm start
+```
+
+### Environment Variables
+
+No environment variables required for the development version. For production:
+
+```env
+# Add your API endpoints here
+NEXT_PUBLIC_API_URL=https://your-api.com
+```
+
+## Roadmap & Future Enhancements
+
+### Completed Features ✅
+- React Flow canvas with 5 custom node types
+- Drag-and-drop node palette
+- Node connection with SVG edge visualization
+- Dynamic node configuration forms with validation
+- Delete nodes/edges functionality
+- Mock API for automation actions
+- Workflow simulation with validation
+- Step-by-step execution logs
+- Type-safe architecture
+- Responsive, dark-themed UI
+
+### Planned Features 📋
+- Export/Import workflows as JSON
+- Node templates for common processes
+- Undo/Redo functionality
+- Canvas mini-map and zoom controls
+- Real-time validation error display
+- Auto-layout algorithms
+- Workflow versioning and drafts
+- Collaboration features (soon)
+
+## Contributing
+
+Contributions are welcome! Please follow these guidelines:
+
+1. Create a feature branch (`git checkout -b feature/amazing-feature`)
+2. Commit your changes (`git commit -m 'Add amazing feature'`)
+3. Push to the branch (`git push origin feature/amazing-feature`)
+4. Open a Pull Request
+
+## Troubleshooting
+
+### Port 3000 Already in Use
+
+```bash
+# Kill process on port 3000
+lsof -ti:3000 | xargs kill -9
+
+# Or use a different port
+pnpm dev -- -p 3001
+```
+
+### Dependencies Not Installing
+
+```bash
+# Clear pnpm cache
+pnpm store prune
+
+# Reinstall dependencies
+pnpm install
+```
+
+### TypeScript Errors
+
+```bash
+# Rebuild type definitions
+pnpm type-check
+```
+
+## License
+
+MIT License - feel free to use this project for personal and commercial purposes.
+
+## Support
+
+For issues, questions, or suggestions, please open an issue on GitHub or contact the development team.
